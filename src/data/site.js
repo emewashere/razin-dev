@@ -45,4 +45,5 @@ export const faqs = [
       ['Animals of any kind', 'Revenge art'],
       ['Slightly revealing clothing, such as bras and panties, to an extent (adult characters only)', 'Revealing or suggestive art of anyone who is or looks under 18'],
     ] },
+    { q: 'Which languages can we chat in?', a: 'I’m fluent in English, Japanese, Malay and Indonesian. For any other language, I’ll use a translator. Please don’t send voice messages, as they can be hard to understand and translate.' },
 ];
