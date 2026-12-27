@@ -14,25 +14,26 @@ export const sections = [
   { id: 'request', label: 'Request' },
 ];
 
-// Placeholders until your artwork is ready
+// Gallery placeholders until your artwork is ready
 export const gallery = ['Sketch', 'Full render', 'Animation', 'Sketch', 'Full render', 'Animation'];
 
+// Prices and times are used by both the Commissions list and the FAQs
 export const commissions = [
-  { type: 'Sketch', price: '~5-10USD' },
-  { type: 'Full render', price: '~20-25USD' },
-  { type: 'Short animation', price: '~40-65USD' },
+  { type: 'Sketch', price: '~5–10 USD', time: '~1 week' },
+  { type: 'Full render', price: '~20–25 USD', time: '~1.5 weeks' },
+  { type: 'Short animation', price: '~40–65 USD', time: '~1 month' },
 ];
 export const options = ['Character', 'Background', 'Colour'];
 
 export const faqs = [
   { q: 'How much does a commission cost?', a: 'It depends on the complexity of your request and the time it takes.',
     head: ['Type', 'Cost'],
-    rows: [['Sketch', '~5–10 USD'], ['Full render', '~20–25 USD'], ['Short animation', '~40–65 USD']] },
+    rows: commissions.map((c) => [c.type, c.price]) },
   { q: 'How long does it take?', a: 'It depends heavily on complexity, but the usual estimates are:',
     head: ['Type', 'Time'],
-    rows: [['Sketch', '~1 week'], ['Full render', '~1.5 weeks'], ['Short animation', '~1 month']] },
+    rows: commissions.map((c) => [c.type, c.time]) },
   { q: 'Can I ask for revisions?', a: 'Yes, as many as you like during the initial sketch stage. Once I say the full render has started, revisions are no longer possible.' },
-  { q: 'How do I pay?', a: "I accept Visa, PayPal and local methods such as Touch 'n Go and DuitNow. Process starts after payment is received. Payment process is in Discord or Instagram by your preferred method" },
+  { q: 'How do I pay?', a: "I accept Visa, PayPal and local methods such as Touch 'n Go and DuitNow. Work starts once payment is received. Payment is arranged on Discord or Instagram, whichever you prefer." },
   { q: 'Can I get a refund?', a: 'Yes, but only before the full render starts. Just tell me you want a refund, and we’ll arrange it through your preferred payment method.' },
   { q: 'What is and isn’t allowed?', a: 'Ask me if you’re unsure.',
     head: ['Allowed', 'Not allowed'],
