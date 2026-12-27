@@ -48,7 +48,6 @@ details p { color: var(--muted); margin: .5rem 0 0; }
   main { margin-left: 0; }
 }
 
-#side { font-size: 0; }
 #side::before {
   content: '';
   display: block;

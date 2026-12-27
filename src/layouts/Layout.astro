@@ -23,7 +23,7 @@ const { title, sections = [] } = Astro.props;
     <nav id="nav" aria-label="Sections">
       {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
     </nav>
-    <button id="side" aria-controls="nav" aria-expanded="true" aria-label="Close sidebar">‹</button>
+    <button id="side" aria-controls="nav" aria-expanded="true" aria-label="Close sidebar"></button>
     <main><slot /></main>
 
     <script>
@@ -48,14 +48,13 @@ const { title, sections = [] } = Astro.props;
       const side = document.getElementById('side');
       side.onclick = () => {
         const closed = root.classList.toggle('closed');
-        side.textContent = closed ? '›' : '‹';
         side.setAttribute('aria-expanded', String(!closed));
         side.setAttribute('aria-label', closed ? 'Open sidebar' : 'Close sidebar');
       };
 
       // Highlight the section being read
+      const all = [...document.querySelectorAll('main section')];
       const mark = () => {
-        const all = [...document.querySelectorAll('main section')];
         const current = all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
         links.forEach((a) => a.classList.toggle('active', a.hash === `#${current?.id}`));
       };
