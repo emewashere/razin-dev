@@ -47,3 +47,17 @@ details p { color: var(--muted); margin: .5rem 0 0; }
   nav.open { display: flex; }
   main { margin-left: 0; }
 }
+
+#side { font-size: 0; }
+#side::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: .5rem;
+  height: .5rem;
+  margin: auto;
+  border-left: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  transform: translateX(1px) rotate(45deg);
+}
+.closed #side::before { transform: translateX(-1px) rotate(225deg); }
