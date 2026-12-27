@@ -13,12 +13,14 @@ const { title, description, sections = [] } = Astro.props;
     <meta name="description" content={description} />
     <script is:inline>
       try { if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      try { if (localStorage.quality === 'lite') document.documentElement.dataset.quality = 'lite'; } catch {}
     </script>
   </head>
   <body>
     <header class="top">
       <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
       <div class="tools">
+        <button id="quality">Quality: High</button>
         <button id="theme" aria-label="Switch light or dark mode"><Sun width="18" height="18" /></button>
         <button disabled title="Japanese is coming soon">日本語</button>
       </div>
@@ -40,6 +42,15 @@ const { title, description, sections = [] } = Astro.props;
         root.dataset.theme = next;
         try { localStorage.theme = next; } catch {}
       };
+
+      const quality = document.getElementById('quality');
+const showQuality = () => (quality.textContent = root.dataset.quality === 'lite' ? 'Quality: Lite' : 'Quality: High');
+quality.onclick = () => {
+  root.dataset.quality = root.dataset.quality === 'lite' ? 'high' : 'lite';
+  try { localStorage.quality = root.dataset.quality; } catch {}
+  showQuality();
+};
+showQuality();
 
       const setMenu = (open) => {
         nav.classList.toggle('open', open);

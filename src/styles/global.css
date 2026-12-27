@@ -7,6 +7,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
 a { color: inherit; }
 [hidden] { display: none !important; }
+[data-quality='lite'] .fancy { display: none !important; }
 
 /* Text */
 @font-face { font-family: 'NameJa'; src: url('/fonts/name-ja.woff2') format('woff2'); font-display: swap; }
