@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { artist, sections, gallery, commissions, options, faqs } from '../data/site.js';
 const categories = [...new Set(gallery)];
 ---
-<Layout title={`${artist.name} | Art`} sections={sections}>
+<Layout title={`${artist.name} | Art`} description={artist.intro} sections={sections}>
   <section id="intro">
     <div class="banner">Banner</div>
     <h1>{artist.name}</h1>

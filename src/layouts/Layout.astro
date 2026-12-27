@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-const { title, sections = [] } = Astro.props;
+const { title, description, sections = [] } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,6 +8,7 @@ const { title, sections = [] } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
     <script is:inline>
       try { if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
     </script>
