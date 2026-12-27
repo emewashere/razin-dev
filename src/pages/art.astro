@@ -48,10 +48,11 @@ const categories = [...new Set(gallery)];
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
     document.querySelectorAll<HTMLElement>('.art').forEach((a) => (a.hidden = a.dataset.type !== tab.dataset.show));
   }));
+
   const copy = document.getElementById('copy')!;
-copy.addEventListener('click', async () => {
-  await navigator.clipboard.writeText(copy.dataset.text!);
-  copy.textContent = 'Copied';
-  setTimeout(() => (copy.textContent = 'Copy'), 1500);
-});
+  copy.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(copy.dataset.text!);
+    copy.textContent = 'Copied';
+    setTimeout(() => (copy.textContent = 'Copy'), 1500);
+  });
 </script>
