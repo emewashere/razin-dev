@@ -66,6 +66,8 @@ section { max-width: 60rem; padding: 5rem 0 2rem; }
 .rows li { display: flex; justify-content: space-between; gap: 1rem; }
 summary { cursor: pointer; }
 details p { color: var(--muted); margin: .5rem 0 0; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
 
 /* Wide screens */
 @media (min-width: 45.01rem) {

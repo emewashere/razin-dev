@@ -31,7 +31,18 @@ const categories = [...new Set(gallery)];
 
   <section id="faq">
     <h2>FAQs</h2>
-    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    {faqs.map((f) => (
+  <details>
+    <summary>{f.q}</summary>
+    <p>{f.a}</p>
+    {f.rows && (
+      <table>
+        <thead><tr>{f.head.map((h) => <th>{h}</th>)}</tr></thead>
+        <tbody>{f.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    )}
+  </details>
+))}
   </section>
 
   <section id="request">
