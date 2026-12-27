@@ -9,6 +9,7 @@ const { title, description, sections = [], lang, ui } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {lang === 'ja' && <meta name="google" content="notranslate" />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={description} />
     <script is:inline>
