@@ -56,8 +56,7 @@ const { title, sections = [] } = Astro.props;
       // Highlight the section being read
       const mark = () => {
         const all = [...document.querySelectorAll('main section')];
-        let current = all.filter((s) => s.getBoundingClientRect().top < innerHeight * 0.35).pop() ?? all[0];
-        if (innerHeight + scrollY >= root.scrollHeight - 2) current = all.at(-1);
+        const current = all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
         links.forEach((a) => a.classList.toggle('active', a.hash === `#${current?.id}`));
       };
       addEventListener('scroll', mark, { passive: true });

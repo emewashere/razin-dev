@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { artist, sections, gallery, commissions, options, faqs } from '../data/site.js';
+const categories = [...new Set(gallery)];
 ---
 <Layout title={`${artist.name} | Art`} sections={sections}>
   <section id="intro">
+    <div class="banner">Banner</div>
     <h1>{artist.name}</h1>
     <p class="lead">{artist.intro}</p>
     <a class="button" href="#request">Request a commission</a>
@@ -11,8 +13,11 @@ import { artist, sections, gallery, commissions, options, faqs } from '../data/s
 
   <section id="gallery">
     <h2>Gallery</h2>
+    <div class="tabs">
+      {categories.map((c, i) => <button data-show={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+    </div>
     <div class="grid">
-      {gallery.map((label) => <div class="art">{label}</div>)}
+      {gallery.map((label) => <div class="art" data-type={label} hidden={label !== categories[0]}>{label}</div>)}
     </div>
   </section>
 
@@ -36,3 +41,11 @@ import { artist, sections, gallery, commissions, options, faqs } from '../data/s
     <p>Discord: <strong>{artist.discord}</strong></p>
   </section>
 </Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-show]');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+    document.querySelectorAll<HTMLElement>('.art').forEach((a) => (a.hidden = a.dataset.type !== tab.dataset.show));
+  }));
+</script>
