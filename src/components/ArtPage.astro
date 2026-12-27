@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import * as english from '../data/site.js';
+import * as japanese from '../data/site.ja.js';
+import strings from '../data/ui.js';
+const { lang } = Astro.props;
+const { artist, sections, commissions, options, faqs } = lang === 'ja' ? japanese : english;
+const { gallery } = english;
+const ui = strings[lang];
+const categories = [...new Set(gallery)];
+const [en, ja] = artist.name.split('/');
+---
+<Layout title={`${artist.name} | ${ui.pageTitle}`} lang={lang} ui={ui} description={artist.intro} sections={sections}>
+  <section id="intro">
+    <div class="banner">{ui.banner}</div>
+    <h1><span class="en">{en}/</span><span class="ja" lang="ja">{ja}</span></h1>
+    <p class="lead">{artist.intro}</p>
+    <a class="button" href="#request">{ui.requestButton}</a>
+  </section>
+
+  <section id="gallery">
+    <h2>{ui.gallery}</h2>
+    <div class="tabs">
+      {categories.map((c, i) => <button data-show={c} aria-pressed={i === 0 ? 'true' : 'false'}>{ui.categories[c]}</button>)}
+    </div>
+    <div class="grid">
+      {gallery.map((label) => <div class="art" data-type={label} hidden={label !== categories[0]}>{ui.categories[label]}</div>)}
+    </div>
+  </section>
+
+  <section id="commissions">
+    <h2>{ui.commissions}</h2>
+    <p>{ui.optionsText(options)}</p>
+    <ul class="rows">
+      {commissions.map((c) => <li><span>{c.type}</span><span>{c.price}</span></li>)}
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>{ui.faq}</h2>
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+        {f.rows && (
+          <table>
+            <thead><tr>{f.head.map((h) => <th>{h}</th>)}</tr></thead>
+            <tbody>{f.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+          </table>
+        )}
+      </details>
+    ))}
+  </section>
+
+  <section id="request">
+    <h2>{ui.request}</h2>
+    <p>{ui.requestText}</p>
+    <p><a class="button" href={artist.instagram} target="_blank" rel="noopener">{ui.instagram}</a></p>
+    <p>Discord: <strong>{artist.discord}</strong> <button id="copy" data-text={artist.discord} data-copy={ui.copy} data-done={ui.copied}>{ui.copy}</button></p>
+  </section>
+</Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-show]');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+    document.querySelectorAll<HTMLElement>('.art').forEach((a) => (a.hidden = a.dataset.type !== tab.dataset.show));
+  }));
+
+  const copy = document.getElementById('copy')!;
+  copy.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(copy.dataset.text!);
+    copy.textContent = copy.dataset.done!;
+    setTimeout(() => (copy.textContent = copy.dataset.copy!), 1500);
+  });
+</script>

@@ -19,16 +19,16 @@ export const gallery = ['Sketch', 'Full render', 'Animation', 'Sketch', 'Full re
 
 // Prices and times are used by both the Commissions list and the FAQs
 export const commissions = [
-  { type: 'Sketch', price: '~5–10 USD', time: '~1 week' },
-  { type: 'Full render', price: '~20–25 USD', time: '~1.5 weeks' },
-  { type: 'Short animation', price: '~40–65 USD', time: '~1 month' },
+  { type: 'Sketch', price: '~5–10 USD', commercial: '~10–20 USD', time: '~1 week' },
+  { type: 'Full render', price: '~20–25 USD', commercial: '~40–50 USD', time: '~1.5 weeks' },
+  { type: 'Short animation', price: '~40–65 USD', commercial: '~80–130 USD', time: '~1 month' },
 ];
 export const options = ['Character', 'Background', 'Colour'];
 
 export const faqs = [
   { q: 'How much does a commission cost?', a: 'It depends on the complexity of your request and the time it takes.',
-    head: ['Type', 'Cost'],
-    rows: commissions.map((c) => [c.type, c.price]) },
+    head: ['Type', 'Personal', 'Commercial'],
+    rows: commissions.map((c) => [c.type, c.price, c.commercial]) },
   { q: 'How long does it take?', a: 'It depends heavily on complexity, but the usual estimates are:',
     head: ['Type', 'Time'],
     rows: commissions.map((c) => [c.type, c.time]) },
