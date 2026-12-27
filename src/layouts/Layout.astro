@@ -32,15 +32,16 @@ const { title, description, sections = [], lang, ui } = Astro.props;
     <button id="side" aria-controls="nav" aria-expanded="true" aria-label={ui.closeSide} data-open={ui.openSide} data-close={ui.closeSide}></button>
     <main><slot /></main>
     <script is:inline>
-  try {
-    const saved = sessionStorage.place;
-    if (saved) {
-      sessionStorage.removeItem('place');
-      const [id, top] = JSON.parse(saved);
-      scrollBy({ top: document.getElementById(id).getBoundingClientRect().top - top, behavior: 'instant' });
-    }
-  } catch {}
-</script>
+      // Restore the reader's place before the page is first drawn
+      try {
+        const saved = sessionStorage.place;
+        if (saved) {
+          sessionStorage.removeItem('place');
+          const [id, top] = JSON.parse(saved);
+          scrollBy({ top: document.getElementById(id).getBoundingClientRect().top - top, behavior: 'instant' });
+        }
+      } catch {}
+    </script>
     <script>
       const root = document.documentElement;
       const nav = document.getElementById('nav');
@@ -78,17 +79,19 @@ const { title, description, sections = [], lang, ui } = Astro.props;
 
       // Highlight the section being read
       const all = [...document.querySelectorAll('main section')];
+      const currentSection = () => all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
       const mark = () => {
-        const current = all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
-        links.forEach((a) => a.classList.toggle('active', a.hash === `#${current?.id}`));
+        const id = currentSection()?.id;
+        links.forEach((a) => a.classList.toggle('active', a.hash === `#${id}`));
       };
       addEventListener('scroll', mark, { passive: true });
-      // Keep the reader's place when switching language
-document.querySelector('.tools a').onclick = () => {
-  const s = all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
-  sessionStorage.place = JSON.stringify([s.id, s.getBoundingClientRect().top]);
-};
       mark();
+
+      // Remember the reader's place when switching language
+      document.querySelector('.tools a').onclick = () => {
+        const s = currentSection();
+        sessionStorage.place = JSON.stringify([s.id, s.getBoundingClientRect().top]);
+      };
     </script>
   </body>
 </html>
