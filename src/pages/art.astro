@@ -38,7 +38,7 @@ const categories = [...new Set(gallery)];
     <h2>Request</h2>
     <p>Send a message with the type you want, your options and any references.</p>
     <p><a class="button" href={artist.instagram} target="_blank" rel="noopener">Message on Instagram</a></p>
-    <p>Discord: <strong>{artist.discord}</strong></p>
+    <p>Discord: <strong>{artist.discord}</strong> <button id="copy" data-text={artist.discord}>Copy</button></p>
   </section>
 </Layout>
 
@@ -48,4 +48,10 @@ const categories = [...new Set(gallery)];
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
     document.querySelectorAll<HTMLElement>('.art').forEach((a) => (a.hidden = a.dataset.type !== tab.dataset.show));
   }));
+  const copy = document.getElementById('copy')!;
+copy.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(copy.dataset.text!);
+  copy.textContent = 'Copied';
+  setTimeout(() => (copy.textContent = 'Copy'), 1500);
+});
 </script>

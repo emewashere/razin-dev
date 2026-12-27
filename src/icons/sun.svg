@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="120" cy="120" r="50"/>
+  <rect class="cls-1" x="110" y="10" width="20" height="40"/>
+  <rect class="cls-1" x="110" y="190" width="20" height="40"/>
+  <path id="Rectangle_1_copy" data-name="Rectangle 1 copy" class="cls-2" d="M190.711,35.147l14.142,14.142L176.569,77.574,162.426,63.432Z"/>
+  <path id="Rectangle_1_copy-2" data-name="Rectangle 1 copy" class="cls-2" d="M63.432,162.426l14.142,14.143L49.289,204.853,35.147,190.711Z"/>
+  <path id="Rectangle_1_copy-3" data-name="Rectangle 1 copy" class="cls-2" d="M49.289,35.147L35.147,49.289,63.432,77.574,77.574,63.432Z"/>
+  <path id="Rectangle_1_copy-4" data-name="Rectangle 1 copy" class="cls-2" d="M176.569,162.426l-14.143,14.143,28.285,28.284,14.142-14.142Z"/>
+  <path id="Rectangle_1_copy-5" data-name="Rectangle 1 copy" class="cls-2" d="M230,110v20H190V110h40Z"/>
+  <path id="Rectangle_1_copy-6" data-name="Rectangle 1 copy" class="cls-2" d="M50,110v20H10V110H50Z"/>
+</svg>
