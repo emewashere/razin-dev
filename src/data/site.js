@@ -46,7 +46,7 @@ export const faqs = [
       ['Slightly revealing clothing, such as bras and panties, to an extent (adult characters only)', 'Revealing or suggestive art of anyone who is or looks under 18'],
     ] },
   { q: 'Which languages can we chat in?', a: 'I’m fluent in English, Japanese, Malay and Indonesian. For any other language, I’ll use a translator. Please don’t send voice messages, as they can be hard to understand and translate.' },
-    { q: 'Can I use the artwork commercially?', a: 'Yes, for an added fee. Please tell me about your intended use before we start. Commercial pricing will be listed soon.' },
+  { q: 'Can I use the artwork commercially?', a: 'Yes, for an added fee. Please tell me about your intended use before we start. Commercial pricing will be listed soon.' },
   { q: 'Will you post my commission?', a: 'I may share it on social media, but you can ask me not to.' },
   { q: 'What files will I receive?', a: 'During revisions, you’ll get 720p previews with my watermark, as a precaution against scams. When finished, sketches and full renders are delivered as PNG in 4K and 1080p, and short animations as MP4 or GIF in 1080p. All include a timelapse of the process.' },
   { q: 'What happens if you can’t finish it?', a: 'I can’t predict the future, so there’s a chance I may be unable to finish. If that happens, you’ll get a full refund, at any stage of the process.' },
@@ -58,5 +58,5 @@ export const faqs = [
       ['Frame-by-frame animation', 'TVPaint Animation Pro'],
       ['Extras, such as architecture', 'Blender'],
       ['Final polishing', 'After Effects 2027'],
-   ] },
+    ] },
 ];
