@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { artist, sections, gallery, commissions, options, faqs } from '../data/site.js';
+---
+<Layout title={`${artist.name} | Art`} sections={sections}>
+  <section id="intro">
+    <h1>{artist.name}</h1>
+    <p class="lead">{artist.intro}</p>
+    <a class="button" href="#request">Request a commission</a>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="grid">
+      {gallery.map((label) => <div class="art">{label}</div>)}
+    </div>
+  </section>
+
+  <section id="commissions">
+    <h2>Commissions</h2>
+    <p>Each type can be ordered with or without: {options.join(', ').toLowerCase()}.</p>
+    <ul class="rows">
+      {commissions.map((c) => <li><span>{c.type}</span><span>{c.price}</span></li>)}
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>FAQs</h2>
+    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+
+  <section id="request">
+    <h2>Request</h2>
+    <p>Send a message with the type you want, your options and any references.</p>
+    <p><a class="button" href={artist.instagram} target="_blank" rel="noopener">Message on Instagram</a></p>
+    <p>Discord: <strong>{artist.discord}</strong></p>
+  </section>
+</Layout>
