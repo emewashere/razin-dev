@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FancyName from './FancyName.astro';
 import * as english from '../data/site.js';
 import * as japanese from '../data/site.ja.js';
 import strings from '../data/ui.js';
@@ -8,12 +9,11 @@ const { artist, sections, commissions, options, faqs } = lang === 'ja' ? japanes
 const { gallery } = english;
 const ui = strings[lang];
 const categories = [...new Set(gallery)];
-const [en, ja] = artist.name.split('/');
 ---
 <Layout title={`${artist.name} | ${ui.pageTitle}`} lang={lang} ui={ui} description={artist.intro} sections={sections}>
   <section id="intro">
     <div class="banner">{ui.banner}</div>
-    <h1><span class="en">{en}/</span><span class="ja" lang="ja">{ja}</span></h1>
+    <FancyName name={artist.name} />
     <p class="lead">{artist.intro}</p>
     <a class="button" href="#request">{ui.requestButton}</a>
   </section>
