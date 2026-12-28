@@ -1,5 +1,5 @@
 ---
-// Fisheye vortex name. Quality: High on mouse devices; everyone else gets plain text.
+// Fisheye vortex name. Quality: High on mouse devices with motion on; otherwise plain text.
 const { name } = Astro.props;
 const [first, last] = name.split('/');
 ---
@@ -67,7 +67,7 @@ const [first, last] = name.split('/');
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(hover: hover) and (pointer: fine)');
-  const enabled = () => desktop.matches && root.dataset.quality !== 'lite';
+  const enabled = () => desktop.matches && !still.matches && root.dataset.quality !== 'lite';
 
   document.querySelectorAll<HTMLElement>('.name').forEach((name) => {
     const canvas = name.querySelector('canvas')!;
@@ -91,15 +91,20 @@ const [first, last] = name.split('/');
         const shader = context.createShader(type as number)!;
         context.shaderSource(shader, code as string);
         context.compileShader(shader);
+        if (!context.getShaderParameter(shader, context.COMPILE_STATUS)) console.warn(context.getShaderInfoLog(shader));
         context.attachShader(program, shader);
       });
       context.linkProgram(program);
-      if (!context.getProgramParameter(program, context.LINK_STATUS)) return !(failed = true);
+      if (!context.getProgramParameter(program, context.LINK_STATUS)) {
+        console.warn('Name effect off:', context.getProgramInfoLog(program));
+        return !(failed = true);
+      }
       context.useProgram(program);
       context.bindBuffer(context.ARRAY_BUFFER, context.createBuffer());
       context.bufferData(context.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), context.STATIC_DRAW);
-      context.enableVertexAttribArray(0);
-      context.vertexAttribPointer(0, 2, context.FLOAT, false, 0, 0);
+      const position = context.getAttribLocation(program, 'p');
+      context.enableVertexAttribArray(position);
+      context.vertexAttribPointer(position, 2, context.FLOAT, false, 0, 0);
       context.bindTexture(context.TEXTURE_2D, context.createTexture());
       [context.TEXTURE_WRAP_S, context.TEXTURE_WRAP_T].forEach((k) => context.texParameteri(context.TEXTURE_2D, k, context.CLAMP_TO_EDGE));
       context.texParameteri(context.TEXTURE_2D, context.TEXTURE_MIN_FILTER, context.LINEAR);
@@ -120,7 +125,7 @@ const [first, last] = name.split('/');
       canvas.height = Math.round(cssH * dpr);
       Object.assign(canvas.style, { left: `${-pad}px`, top: `${-pad}px`, width: `${cssW}px`, height: `${cssH}px` });
 
-      const sharp = Math.min(dpr * 2.5, gl.getParameter(gl.MAX_TEXTURE_SIZE) / cssW);
+      const sharp = Math.min(dpr * 2.5, gl.getParameter(gl.MAX_TEXTURE_SIZE) / Math.max(cssW, cssH));
       const image = document.createElement('canvas');
       image.width = Math.round(cssW * sharp);
       image.height = Math.round(cssH * sharp);
@@ -157,9 +162,9 @@ const [first, last] = name.split('/');
       x += (toX - x) * follow;
       y += (toY - y) * follow;
       gl.uniform2f(u.mouse, x, y);
-      gl.uniform1f(u.bulge, still.matches ? 0 : BULGE * fade);
-      gl.uniform1f(u.zoom, still.matches ? 1 : 1 + (ZOOM - 1) * fade);
-      gl.uniform1f(u.time, still.matches ? 0 : ((now / 1000) * SPEED) % 1);
+      gl.uniform1f(u.bulge, BULGE * fade);
+      gl.uniform1f(u.zoom, 1 + (ZOOM - 1) * fade);
+      gl.uniform1f(u.time, ((now / 1000) * SPEED) % 1);
       gl.uniform1f(u.blend, fade);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       const active = hover || progress > 0;
@@ -173,9 +178,17 @@ const [first, last] = name.split('/');
       toY = (e.clientY - box.top + pad) * dpr;
     };
 
+    // Stop animating and go back to plain text
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = progress = last = 0;
+      hover = false;
+      showCanvas(false);
+    };
+
     // The canvas shows the name even at rest, so hovering never swaps fonts
     const refresh = () => {
-      if (!enabled() || (!gl && !setup())) return showCanvas(false);
+      if (!enabled() || (!gl && !setup())) return stop();
       prepare();
       shuffle();
       if (!frame) draw(performance.now());
@@ -197,17 +210,16 @@ const [first, last] = name.split('/');
 
     // If the graphics chip resets, fall back to normal text
     canvas.addEventListener('webglcontextlost', () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
       gl = null;
       failed = true;
-      showCanvas(false);
+      stop();
     });
 
     document.fonts.ready.then(() => {
       new ResizeObserver(refresh).observe(name);
       new MutationObserver(refresh).observe(root, { attributeFilter: ['data-theme', 'data-quality'] });
       desktop.addEventListener('change', refresh);
+      still.addEventListener('change', refresh);
     });
   });
 </script>

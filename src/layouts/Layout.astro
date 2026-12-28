@@ -82,7 +82,12 @@ const { title, description, sections = [], lang, ui } = Astro.props;
       const currentSection = () => all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
       const mark = () => {
         const id = currentSection()?.id;
-        links.forEach((a) => a.classList.toggle('active', a.hash === `#${id}`));
+        links.forEach((a) => {
+          const on = a.hash === `#${id}`;
+          a.classList.toggle('active', on);
+          if (on) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
       };
       addEventListener('scroll', mark, { passive: true });
       mark();

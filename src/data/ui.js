@@ -9,7 +9,7 @@ export default {
     categories: { Sketch: 'Sketch', 'Full render': 'Full Render', Animation: 'Animation' },
     optionsText: (o) => `Each type can be ordered with or without: ${o.join(', ').toLowerCase()}. Prices shown are for personal use.`,
     requestText: 'Send a message with the type you want, your options and any references.',
-    instagram: 'Message on Instagram', copy: 'Copy', copied: 'Copied',
+    instagram: 'Message on Instagram', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed',
   },
   ja: {
     pageTitle: 'イラスト', menu: 'メニュー', nav: 'セクション', high: '画質：高', lite: '画質：軽量',
@@ -20,6 +20,6 @@ export default {
     categories: { Sketch: 'ラフ', 'Full render': '完成イラスト', Animation: 'アニメーション' },
     optionsText: (o) => `どの種類も、${o.join('・')}の有無をお選びいただけます。表示価格は個人利用の場合です。`,
     requestText: 'ご希望の種類、オプション、参考資料を添えてメッセージをお送りください。',
-    instagram: 'Instagramでメッセージを送る', copy: 'コピー', copied: 'コピーしました',
+    instagram: 'Instagramでメッセージを送る', copy: 'コピー', copied: 'コピーしました', copyFailed: 'コピーできませんでした',
   },
 };

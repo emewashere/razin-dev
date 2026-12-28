@@ -44,7 +44,7 @@ const categories = [...new Set(gallery)];
         <p>{f.a}</p>
         {f.rows && (
           <table>
-            <thead><tr>{f.head.map((h) => <th>{h}</th>)}</tr></thead>
+            <thead><tr>{f.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
             <tbody>{f.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
           </table>
         )}
@@ -56,7 +56,7 @@ const categories = [...new Set(gallery)];
     <h2>{ui.request}</h2>
     <p>{ui.requestText}</p>
     <p><a class="button" href={artist.instagram} target="_blank" rel="noopener">{ui.instagram}</a></p>
-    <p>Discord: <strong>{artist.discord}</strong> <button id="copy" data-text={artist.discord} data-copy={ui.copy} data-done={ui.copied}>{ui.copy}</button></p>
+    <p>Discord: <strong>{artist.discord}</strong> <button id="copy" data-text={artist.discord} data-copy={ui.copy} data-done={ui.copied} data-failed={ui.copyFailed} aria-live="polite">{ui.copy}</button></p>
   </section>
 </Layout>
 
@@ -68,9 +68,15 @@ const categories = [...new Set(gallery)];
   }));
 
   const copy = document.getElementById('copy')!;
+  let reset = 0;
   copy.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(copy.dataset.text!);
-    copy.textContent = copy.dataset.done!;
-    setTimeout(() => (copy.textContent = copy.dataset.copy!), 1500);
+    try {
+      await navigator.clipboard.writeText(copy.dataset.text!);
+      copy.textContent = copy.dataset.done!;
+    } catch {
+      copy.textContent = copy.dataset.failed!;
+    }
+    clearTimeout(reset);
+    reset = window.setTimeout(() => (copy.textContent = copy.dataset.copy!), 1500);
   });
 </script>
