@@ -1,7 +1,7 @@
 // Buttons, headings and short sentences for both languages
 export default {
   en: {
-    pageTitle: 'Art', menu: 'Menu', nav: 'Sections', high: 'Quality: High', lite: 'Quality: Lite',
+    pageTitle: 'Art', menu: 'Menu', nav: 'Sections',
     theme: 'Switch light or dark mode', openSide: 'Open sidebar', closeSide: 'Close sidebar',
     otherLang: 'ja', otherLabel: '日本語', otherHref: '/art/ja/',
     banner: 'Banner', requestButton: 'Request a commission',
@@ -12,7 +12,7 @@ export default {
     instagram: 'Message on Instagram', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed',
   },
   ja: {
-    pageTitle: 'イラスト', menu: 'メニュー', nav: 'セクション', high: '画質：高', lite: '画質：軽量',
+    pageTitle: 'イラスト', menu: 'メニュー', nav: 'セクション',
     theme: 'ライト・ダークを切り替える', openSide: 'サイドバーを開く', closeSide: 'サイドバーを閉じる',
     otherLang: 'en', otherLabel: 'English', otherHref: '/art/',
     banner: 'バナー', requestButton: '制作を依頼する',

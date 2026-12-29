@@ -8,12 +8,8 @@ body { background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, "Hir
 a { color: inherit; }
 :root:lang(ja) body { font-family: "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
 [hidden] { display: none !important; }
-[data-quality='lite'] .fancy { display: none !important; }
 
 /* Text */
-@font-face { font-family: 'NameJa'; src: url('/fonts/name-ja.woff2') format('woff2'); font-display: swap; }
-h1 .en { font-family: 'NameEn', sans-serif; font-weight: 400; }
-h1 .ja { font-family: 'NameJa', sans-serif; font-weight: 400; }
 h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 300; line-height: 1.1; }
 h2 { font-weight: 400; margin-bottom: 1rem; }
 p { max-width: 65ch; margin-bottom: .75rem; }

@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FancyName from './FancyName.astro';
 import * as english from '../data/site.js';
 import * as japanese from '../data/site.ja.js';
 import strings from '../data/ui.js';
@@ -13,7 +12,7 @@ const categories = [...new Set(gallery)];
 <Layout title={`${artist.name} | ${ui.pageTitle}`} lang={lang} ui={ui} description={artist.intro} sections={sections}>
   <section id="intro">
     <div class="banner">{ui.banner}</div>
-    <FancyName name={artist.name} />
+    <h1>{artist.name}</h1>
     <p class="lead">{artist.intro}</p>
     <a class="button" href="#request">{ui.requestButton}</a>
   </section>
