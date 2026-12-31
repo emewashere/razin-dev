@@ -3,6 +3,7 @@ import type { CategoryId, Lang } from './site';
 export interface UiStrings {
   pageTitle: string;
   menu: string;
+  closeMenu: string;
   nav: string;
   theme: string;
   openSide: string;
@@ -28,7 +29,7 @@ export interface UiStrings {
 // Buttons, headings and short sentences for both languages
 const strings: Record<Lang, UiStrings> = {
   en: {
-    pageTitle: 'Art', menu: 'Menu', nav: 'Sections',
+    pageTitle: 'Art', menu: 'Menu', closeMenu: 'Close', nav: 'Sections',
     theme: 'Switch light or dark mode', openSide: 'Open sidebar', closeSide: 'Close sidebar',
     otherLang: 'ja', otherLabel: '日本語', otherHref: '/art/ja/',
     banner: 'Banner', requestButton: 'Request a commission',
@@ -39,7 +40,7 @@ const strings: Record<Lang, UiStrings> = {
     instagram: 'Message on Instagram', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed',
   },
   ja: {
-    pageTitle: 'イラスト', menu: 'メニュー', nav: 'セクション',
+    pageTitle: 'イラスト', menu: 'メニュー', closeMenu: '閉じる', nav: 'セクション',
     theme: 'ライト・ダークを切り替える', openSide: 'サイドバーを開く', closeSide: 'サイドバーを閉じる',
     otherLang: 'en', otherLabel: 'English', otherHref: '/art/',
     banner: 'バナー', requestButton: '制作を依頼する',

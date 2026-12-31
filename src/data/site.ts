@@ -24,11 +24,17 @@ export interface Commission extends CommissionBase {
   time: string;
 }
 
+export interface FaqList {
+  heading: string;
+  items: string[];
+}
+
 export interface Faq {
   q: string;
   a: string;
   head?: string[];
   rows?: string[][];
+  lists?: FaqList[];
 }
 
 export interface SiteData {
@@ -109,14 +115,29 @@ export const faqs: Faq[] = [
   {
     q: 'What is and isn’t allowed?',
     a: 'Ask me if you’re unsure.',
-    head: ['Allowed', 'Not allowed'],
-    rows: [
-      ['Original characters / VA', 'NSFW content'],
-      ['Fan art', 'Pornography of any kind'],
-      ['Buildings and architecture (not for actual building planning)', 'Nudity'],
-      ['Backgrounds and scenery', 'Propaganda'],
-      ['Animals of any kind', 'Revenge art'],
-      ['Slightly revealing clothing, such as bras and panties, to an extent (adult characters only)', 'Revealing or suggestive art of anyone who is or looks under 18'],
+    lists: [
+      {
+        heading: 'Allowed',
+        items: [
+          'Original characters / VA',
+          'Fan art',
+          'Buildings and architecture (not for actual building planning)',
+          'Backgrounds and scenery',
+          'Animals of any kind',
+          'Slightly revealing clothing, such as bras and panties, to an extent (adult characters only)',
+        ],
+      },
+      {
+        heading: 'Not allowed',
+        items: [
+          'NSFW content',
+          'Pornography of any kind',
+          'Nudity',
+          'Propaganda',
+          'Revenge art',
+          'Revealing or suggestive art of anyone who is or looks under 18',
+        ],
+      },
     ],
   },
   {

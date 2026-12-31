@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Sun from '../icons/sun.svg';
+import Moon from '../icons/moon.svg';
 import type { Lang, Section } from '../data/site';
 import type { UiStrings } from '../data/ui';
 
@@ -38,9 +39,12 @@ const alternate = new URL(ui.otherHref, Astro.site);
   </head>
   <body>
     <header class="top">
-      <button id="menu" aria-expanded="false" aria-controls="nav">{ui.menu}</button>
+      <button id="menu" aria-expanded="false" aria-controls="nav" data-open={ui.menu} data-close={ui.closeMenu}>{ui.menu}</button>
       <div class="tools">
-        <button id="theme" aria-label={ui.theme}><Sun width="18" height="18" aria-hidden="true" /></button>
+        <button id="theme" aria-label={ui.theme}>
+          <Sun class="icon-sun" width="18" height="18" aria-hidden="true" />
+          <Moon class="icon-moon" width="18" height="18" aria-hidden="true" />
+        </button>
         <a class="button" href={ui.otherHref} hreflang={ui.otherLang} lang={ui.otherLang}>{ui.otherLabel}</a>
       </div>
     </header>
@@ -100,6 +104,8 @@ const alternate = new URL(ui.otherHref, Astro.site);
         if (!nav || !menu) return;
         nav.classList.toggle('open', open);
         menu.setAttribute('aria-expanded', String(open));
+        const label = open ? menu.dataset.close : menu.dataset.open;
+        if (label) menu.textContent = label;
       };
       menu?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
       for (const a of links) a.addEventListener('click', () => setMenu(false));
