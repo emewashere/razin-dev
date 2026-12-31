@@ -1,6 +1,17 @@
 ---
 import '../styles/global.css';
 import Sun from '../icons/sun.svg';
+import type { Lang, Section } from '../data/site';
+import type { UiStrings } from '../data/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  sections?: Section[];
+  lang: Lang;
+  ui: UiStrings;
+}
+
 const { title, description, sections = [], lang, ui } = Astro.props;
 ---
 <!doctype html>
@@ -13,7 +24,10 @@ const { title, description, sections = [], lang, ui } = Astro.props;
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={description} />
     <script is:inline>
-      try { if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      try {
+        const theme = localStorage.theme;
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
     </script>
   </head>
   <body>
@@ -36,7 +50,8 @@ const { title, description, sections = [], lang, ui } = Astro.props;
         if (saved) {
           sessionStorage.removeItem('place');
           const [id, top] = JSON.parse(saved);
-          scrollBy({ top: document.getElementById(id).getBoundingClientRect().top - top, behavior: 'instant' });
+          const el = document.getElementById(id);
+          if (el) scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
         }
       } catch {}
     </script>
@@ -44,48 +59,70 @@ const { title, description, sections = [], lang, ui } = Astro.props;
       const root = document.documentElement;
       const nav = document.getElementById('nav');
       const menu = document.getElementById('menu');
-      const links = [...nav.querySelectorAll('a')];
+      const side = document.getElementById('side');
+      const themeBtn = document.getElementById('theme');
+      const langLink = document.querySelector<HTMLAnchorElement>('.tools a[hreflang]');
+      const links = nav ? [...nav.querySelectorAll<HTMLAnchorElement>('a')] : [];
 
-      document.getElementById('theme').onclick = () => {
-        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      themeBtn?.addEventListener('click', () => {
+        const isLight =
+          root.dataset.theme === 'light' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: light)').matches);
+        const next = isLight ? 'dark' : 'light';
         root.dataset.theme = next;
         try { localStorage.theme = next; } catch {}
-      };
+      });
 
-      const setMenu = (open) => {
+      const setMenu = (open: boolean) => {
+        if (!nav || !menu) return;
         nav.classList.toggle('open', open);
         menu.setAttribute('aria-expanded', String(open));
       };
-      menu.onclick = () => setMenu(!nav.classList.contains('open'));
-      links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      menu?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
+      for (const a of links) a.addEventListener('click', () => setMenu(false));
 
-      const side = document.getElementById('side');
-      side.onclick = () => {
+      side?.addEventListener('click', () => {
         const closed = root.classList.toggle('closed');
         side.setAttribute('aria-expanded', String(!closed));
-        side.setAttribute('aria-label', closed ? side.dataset.open : side.dataset.close);
-      };
+        const label = closed ? side.dataset.open : side.dataset.close;
+        if (label) side.setAttribute('aria-label', label);
+      });
 
-      // Highlight the section being read
-      const all = [...document.querySelectorAll('main section')];
-      const currentSection = () => all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
-      const mark = () => {
-        const id = currentSection()?.id;
-        links.forEach((a) => {
+      // Highlight the section being read without scroll-event layout thrashing
+      const all = [...document.querySelectorAll<HTMLElement>('main section')];
+      let activeId: string | undefined;
+
+      const setActive = (id?: string) => {
+        if (!id || id === activeId) return;
+        activeId = id;
+        for (const a of links) {
           const on = a.hash === `#${id}`;
           a.classList.toggle('active', on);
           if (on) a.setAttribute('aria-current', 'location');
           else a.removeAttribute('aria-current');
-        });
+        }
       };
-      addEventListener('scroll', mark, { passive: true });
-      mark();
+
+      const currentSection = () => all.filter((s) => s.getBoundingClientRect().top < 120).pop() ?? all[0];
+      setActive(currentSection()?.id);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.find((e) => e.isIntersecting);
+          if (hit) setActive(hit.target.id);
+        },
+        { rootMargin: '-120px 0px -70% 0px' }
+      );
+      for (const s of all) observer.observe(s);
 
       // Remember the reader's place when switching language
-      document.querySelector('.tools a').onclick = () => {
+      langLink?.addEventListener('click', () => {
         const s = currentSection();
-        sessionStorage.place = JSON.stringify([s.id, s.getBoundingClientRect().top]);
-      };
+        if (!s) return;
+        try {
+          sessionStorage.place = JSON.stringify([s.id, s.getBoundingClientRect().top]);
+        } catch {}
+      });
     </script>
   </body>
 </html>

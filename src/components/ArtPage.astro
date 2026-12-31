@@ -1,10 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import * as english from '../data/site.js';
-import * as japanese from '../data/site.ja.js';
-import strings from '../data/ui.js';
+import * as english from '../data/site';
+import * as japanese from '../data/site.ja';
+import strings from '../data/ui';
+import type { Lang, SiteData } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
 const { lang } = Astro.props;
-const { artist, sections, commissions, options, faqs } = lang === 'ja' ? japanese : english;
+const sites: Record<Lang, SiteData> = { en: english, ja: japanese };
+const { artist, sections, commissions, options, faqs } = sites[lang];
 const { gallery } = english;
 const ui = strings[lang];
 const categories = [...new Set(gallery)];
@@ -38,10 +45,10 @@ const categories = [...new Set(gallery)];
   <section id="faq">
     <h2>{ui.faq}</h2>
     {faqs.map((f) => (
-      <details>
+      <details name="faq">
         <summary>{f.q}</summary>
         <p>{f.a}</p>
-        {f.rows && (
+        {f.head && f.rows && (
           <table>
             <thead><tr>{f.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
             <tbody>{f.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
@@ -60,22 +67,33 @@ const categories = [...new Set(gallery)];
 </Layout>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-show]');
-  tabs.forEach((tab) => tab.addEventListener('click', () => {
-    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-    document.querySelectorAll<HTMLElement>('.art').forEach((a) => (a.hidden = a.dataset.type !== tab.dataset.show));
-  }));
+  const tabsEl = document.querySelector<HTMLElement>('.tabs');
+  if (tabsEl) {
+    const tabButtons = [...tabsEl.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    const arts = [...document.querySelectorAll<HTMLElement>('.art')];
 
-  const copy = document.getElementById('copy')!;
-  let reset = 0;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(copy.dataset.text!);
-      copy.textContent = copy.dataset.done!;
-    } catch {
-      copy.textContent = copy.dataset.failed!;
-    }
-    clearTimeout(reset);
-    reset = window.setTimeout(() => (copy.textContent = copy.dataset.copy!), 1500);
-  });
+    tabsEl.addEventListener('click', (e) => {
+      const tab = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-show]');
+      if (!tab) return;
+      const show = tab.dataset.show;
+      for (const t of tabButtons) t.setAttribute('aria-pressed', String(t === tab));
+      for (const a of arts) a.hidden = a.dataset.type !== show;
+    });
+  }
+
+  const copy = document.getElementById('copy');
+  if (copy) {
+    let reset = 0;
+    copy.addEventListener('click', async () => {
+      const { text = '', done = '', failed = '', copy: label = '' } = copy.dataset;
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = done;
+      } catch {
+        copy.textContent = failed;
+      }
+      clearTimeout(reset);
+      reset = window.setTimeout(() => { copy.textContent = label; }, 1500);
+    });
+  }
 </script>
