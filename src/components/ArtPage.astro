@@ -15,11 +15,18 @@ const { artist, sections, commissions, options, faqs } = sites[lang];
 const { gallery } = english;
 const ui = strings[lang];
 const categories = [...new Set(gallery)];
+const [nameEn, nameJa] = artist.name.split('/');
 ---
 <Layout title={`${artist.name} | ${ui.pageTitle}`} lang={lang} ui={ui} description={artist.intro} sections={sections}>
   <section id="intro">
     <div class="banner">{ui.banner}</div>
-    <h1>{artist.name}</h1>
+    <h1>
+      {nameJa ? (
+        <span class="wordmark">
+          <span>{nameEn}</span><span class="sep" aria-hidden="true">/</span><span lang="ja">{nameJa}</span>
+        </span>
+      ) : artist.name}
+    </h1>
     <p class="lead">{artist.intro}</p>
     <a class="button primary" href="#request">{ui.requestButton}</a>
   </section>
