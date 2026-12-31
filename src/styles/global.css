@@ -26,8 +26,9 @@ p { max-width: 65ch; margin-bottom: .75rem; }
 /* Buttons */
 button, .button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .45rem .9rem; cursor: pointer; text-decoration: none; display: inline-block; }
 button:hover:enabled, .button:hover { background: var(--panel); }
-#theme svg { display: block; margin: .2rem 0; }
-#theme svg * { fill: currentColor; }
+:is(a, button, summary):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#theme { display: inline-grid; place-items: center; }
+#theme svg { display: block; }
 #copy { margin-left: .5rem; padding: .15rem .6rem; font-size: .85rem; }
 
 /* Top bar and sidebar */
