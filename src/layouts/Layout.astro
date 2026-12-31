@@ -27,6 +27,7 @@ const alternate = new URL(ui.otherHref, Astro.site);
       try {
         const s = localStorage.getItem('color-scheme');
         if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
+        if (localStorage.getItem('sidebar') === 'closed') document.documentElement.classList.add('closed');
       } catch {}
     </script>
     <title>{title}</title>
@@ -110,11 +111,20 @@ const alternate = new URL(ui.otherHref, Astro.site);
       menu?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
       for (const a of links) a.addEventListener('click', () => setMenu(false));
 
-      side?.addEventListener('click', () => {
-        const closed = root.classList.toggle('closed');
+      const syncSide = (closed: boolean) => {
+        if (!side) return;
         side.setAttribute('aria-expanded', String(!closed));
         const label = closed ? side.dataset.open : side.dataset.close;
         if (label) side.setAttribute('aria-label', label);
+      };
+      syncSide(root.classList.contains('closed'));
+      side?.addEventListener('click', () => {
+        const closed = root.classList.toggle('closed');
+        syncSide(closed);
+        try {
+          if (closed) localStorage.setItem('sidebar', 'closed');
+          else localStorage.removeItem('sidebar');
+        } catch {}
       });
 
       // Highlight the section being read without scroll-event layout thrashing
