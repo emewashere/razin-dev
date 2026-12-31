@@ -42,10 +42,10 @@ const categories = [...new Set(gallery)];
     </ul>
   </section>
 
-  <section id="faq">
-    <h2>{ui.faq}</h2>
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">{ui.faq}</h2>
     {faqs.map((f) => (
-      <details name="faq">
+      <details>
         <summary>{f.q}</summary>
         <p>{f.a}</p>
         {f.head && f.rows && (

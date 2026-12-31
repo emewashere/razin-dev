@@ -21,6 +21,13 @@ const alternate = new URL(ui.otherHref, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
+      } catch {}
+    </script>
     <title>{title}</title>
     {lang === 'ja' && <meta name="google" content="notranslate" />}
     <link rel="canonical" href={canonical} />
@@ -28,12 +35,6 @@ const alternate = new URL(ui.otherHref, Astro.site);
     <link rel="alternate" hreflang={ui.otherLang} href={alternate} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={description} />
-    <script is:inline>
-      try {
-        const theme = localStorage.theme;
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
   </head>
   <body>
     <header class="top">
@@ -69,13 +70,28 @@ const alternate = new URL(ui.otherHref, Astro.site);
       const langLink = document.querySelector<HTMLAnchorElement>('.tools a[hreflang]');
       const links = nav ? [...nav.querySelectorAll<HTMLAnchorElement>('a')] : [];
 
+      const schemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+      const osScheme = () => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
       themeBtn?.addEventListener('click', () => {
-        const isLight =
-          root.dataset.theme === 'light' ||
-          (!root.dataset.theme && matchMedia('(prefers-color-scheme: light)').matches);
-        const next = isLight ? 'dark' : 'light';
-        root.dataset.theme = next;
-        try { localStorage.theme = next; } catch {}
+        if (!schemeMeta) return;
+        const current =
+          schemeMeta.content === 'light' || schemeMeta.content === 'dark'
+            ? schemeMeta.content
+            : osScheme();
+        const target = current === 'light' ? 'dark' : 'light';
+        if (target === osScheme()) {
+          schemeMeta.content = 'light dark';
+          try { localStorage.removeItem('color-scheme'); } catch {}
+        } else {
+          schemeMeta.content = target;
+          try { localStorage.setItem('color-scheme', target); } catch {}
+        }
+      });
+
+      addEventListener('storage', (e) => {
+        if (e.key !== 'color-scheme' || !schemeMeta) return;
+        schemeMeta.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
       });
 
       const setMenu = (open: boolean) => {

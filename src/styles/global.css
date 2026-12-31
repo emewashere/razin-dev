@@ -1,15 +1,20 @@
 /* Colours and basics */
 :root {
-  color-scheme: dark light;
+  color-scheme: light dark;
   --bg: light-dark(#fafaf9, #2b2c2f);
   --panel: light-dark(#eeeeec, #35363a);
   --text: light-dark(#222326, #ececea);
   --muted: light-dark(#5d5e63, #adaeb1);
   --line: light-dark(#d9d9d6, #47484d);
   --side: 13rem;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
 }
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
