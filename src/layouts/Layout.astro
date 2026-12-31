@@ -55,7 +55,9 @@ const alternate = new URL(ui.otherHref, Astro.site);
         const saved = sessionStorage.place;
         if (saved) {
           sessionStorage.removeItem('place');
-          const [id, top] = JSON.parse(saved);
+          const [id, top, openFaqs = []] = JSON.parse(saved);
+          const faqs = document.querySelectorAll('#faq details');
+          for (const i of openFaqs) if (faqs[i]) faqs[i].open = true;
           const el = document.getElementById(id);
           if (el) scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
         }
@@ -141,12 +143,14 @@ const alternate = new URL(ui.otherHref, Astro.site);
       );
       for (const s of all) observer.observe(s);
 
-      // Remember the reader's place when switching language
+      // Remember the reader's place and open FAQs when switching language
       langLink?.addEventListener('click', () => {
         const s = currentSection();
         if (!s) return;
+        const openFaqs = [...document.querySelectorAll<HTMLDetailsElement>('#faq details')]
+          .flatMap((d, i) => (d.open ? [i] : []));
         try {
-          sessionStorage.place = JSON.stringify([s.id, s.getBoundingClientRect().top]);
+          sessionStorage.place = JSON.stringify([s.id, s.getBoundingClientRect().top, openFaqs]);
         } catch {}
       });
     </script>
