@@ -19,6 +19,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+::selection { background: var(--text); color: var(--bg); }
 a { color: inherit; }
 :root:lang(ja) body { font-family: "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
 
@@ -32,6 +33,7 @@ p { max-width: 65ch; margin-bottom: .75rem; }
 button, .button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .45rem .9rem; cursor: pointer; text-decoration: none; display: inline-block; }
 button:hover:enabled, .button:hover { background: var(--panel); }
 .button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.button.primary::selection { background: var(--bg); color: var(--text); }
 .button.primary:hover { opacity: .88; background: var(--text); }
 :is(a, button, summary):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 #theme { display: inline-grid; place-items: center; }
